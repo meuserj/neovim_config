@@ -1,6 +1,10 @@
 -- bootstrap lazy.nvim, LazyVim and your plugins
 require("config.lazy")
 
+vim.api.nvim_create_user_command("Restore", function()
+  require("persistence").load()
+end, { desc = "Restore the persistence.nvim session for the current directory" })
+
 -- Read system background from the shell environment
 if vim.env.DARK_MODE == "false" then
   vim.o.background = "light"
