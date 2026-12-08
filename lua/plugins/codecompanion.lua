@@ -33,6 +33,9 @@ return {
           -- "cmd:" env-var-resolution path) so auth() and the subprocess env both
           -- treat it as unset and fall back to the native `claude login` credentials.
           env = { CLAUDE_CODE_OAUTH_TOKEN = "cmd:true" },
+          defaults = {
+            session_config_options = { mode = "default" },
+          },
         })
       end
     else
@@ -50,16 +53,18 @@ return {
     local chat_adapter = profile == "work" and "claude_code" or "agy"
 
     require("codecompanion").setup({
-      strategies = {
-        chat = { adapter = chat_adapter },
-        inline = { adapter = chat_adapter },
-      },
       adapters = {
         acp = acp_adapters,
       },
       interactions = {
+        inline = { adapter = chat_adapter },
         chat = {
+          adapter = chat_adapter,
           tools = {
+            opts = { approval_mode = "ask" },
+            ["edit_file"] = { opts = { require_approval_before = { buffer = true, file = true }, require_confirmation_after = true } },
+            ["create_file"] = { opts = { require_approval_before = true, require_confirmation_after = true } },
+            ["overwrite_file"] = { opts = { require_approval_before = true, require_confirmation_after = true } },
             ["read_file"] = { opts = { require_approval_before = false } },
             ["file_search"] = { opts = { require_approval_before = false } },
             ["grep_search"] = { opts = { require_approval_before = false } },
