@@ -3,6 +3,7 @@ return {
   dependencies = {
     "nvim-lua/plenary.nvim",
     "nvim-treesitter/nvim-treesitter",
+    'ravitemer/codecompanion-history.nvim',
     'mrjones2014/codecompanion-ui.nvim',
     {
       -- optional, but highly recommended
