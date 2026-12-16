@@ -3,6 +3,7 @@ return {
   dependencies = {
     "nvim-lua/plenary.nvim",
     "nvim-treesitter/nvim-treesitter",
+    'ravitemer/codecompanion-history.nvim',
     'mrjones2014/codecompanion-ui.nvim',
     {
       -- optional, but highly recommended
@@ -65,6 +66,16 @@ return {
       },
       extensions = {
         ui = { enabled = true },
+        history = {
+          enabled = true,
+          opts = {
+            auto_save = true,
+            auto_generate_title = true,
+            continue_last_chat = false,
+            delete_on_clearing_chat = false,
+            dir_to_save = vim.fn.stdpath("data") .. "/codecompanion-history",
+          },
+        },
       },
       interactions = {
         inline = { adapter = chat_adapter },
