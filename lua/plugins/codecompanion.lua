@@ -3,6 +3,13 @@ return {
   dependencies = {
     "nvim-lua/plenary.nvim",
     "nvim-treesitter/nvim-treesitter",
+    'mrjones2014/codecompanion-ui.nvim',
+    {
+      -- optional, but highly recommended
+      -- `render-markdown.nvim` will auto-attach to lazy.nvim `ft` filetypes
+      'MeanderingProgrammer/render-markdown.nvim',
+      ft = { 'codecompanion', 'codecompanion_input' },
+    },
   },
   cmd = { "CodeCompanion", "CodeCompanionChat", "CodeCompanionActions", "CodeCompanionCmd" },
   keys = {
@@ -55,6 +62,9 @@ return {
     require("codecompanion").setup({
       adapters = {
         acp = acp_adapters,
+      },
+      extensions = {
+        ui = { enabled = true },
       },
       interactions = {
         inline = { adapter = chat_adapter },
