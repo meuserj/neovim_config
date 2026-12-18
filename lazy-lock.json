@@ -7,7 +7,7 @@
   "bufonly.vim": { "branch": "master", "commit": "43dd92303979bdb234a3cb2f5662847f7a3affe7" },
   "catppuccin": { "branch": "main", "commit": "edefef779ab08ce1a4a404713e3012b0d202bd35" },
   "codecompanion-history.nvim": { "branch": "main", "commit": "53d980616bfef77f8003dfde7b9211cb6a24ed39" },
-  "codecompanion-ui.nvim": { "branch": "master", "commit": "6142431f55756f7153223db471bc5d539bd10504" },
+  "codecompanion-ui.nvim": { "branch": "master", "commit": "3ffa61f66fdb4376d6eb2984d080c4061f41b9d1" },
   "codecompanion.nvim": { "branch": "main", "commit": "ce09e2f68ab377a40227d1b46876156696dffdc1" },
   "conform.nvim": { "branch": "master", "commit": "d016443b1275c990cb7b278777e1129ee403191f" },
   "diffview.nvim": { "branch": "main", "commit": "4516612fe98ff56ae0415a259ff6361a89419b0a" },
