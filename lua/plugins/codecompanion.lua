@@ -4,9 +4,7 @@ return {
     "nvim-lua/plenary.nvim",
     "nvim-treesitter/nvim-treesitter",
     'ravitemer/codecompanion-history.nvim',
-    -- fork with the stale approval autocmd fix; switch back to
-    -- 'mrjones2014/codecompanion-ui.nvim' once it's merged upstream
-    { 'meuserj/codecompanion-ui.nvim', branch = 'fix/stale-approval-autocmds' },
+    { 'mrjones2014/codecompanion-ui.nvim' },
     {
       -- optional, but highly recommended
       -- `render-markdown.nvim` will auto-attach to lazy.nvim `ft` filetypes
